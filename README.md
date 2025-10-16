@@ -57,3 +57,34 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+
+
+
+segun eso
+podrias enviarme el codigo echo especificando los archivos que debo de crear en que direccion del archivo por ejemplo en src haz este archivo y dentro esto y ahi pon este codigo
+ahora sigue esta arquitectura:
+dentro de practicando/src
+ira assets locales publishing shared app.vue i18n.js main.js pinia.js router.js style.css
+dentro de practicando/server ira db.json routes.json star.sh
+practicand/src/locales
+ira en.json es.json
+practicando/src/publishing
+application domain/model infrastructure presentation
+practicando/src/shared
+infrastructure presentation
+practicando/src/publishing/application
+publishing.store.js (aunque aca no se cuanto variara segun el caso)
+practicando/src/publishing/domain/model
+category.entity.js (creo que segun el enunciado es otro nombre)
+tutorial.entity.js (igualmente seguramente tendra otro nombre)
+practicando/src/publishing/infrastructure
+category.assembler.js publishing-api.js tutorial.assembler.js
+practicando/src/publishing/presentation
+views publishing-routes.js
+dentro de views
+category-form.vue
+category-list.vue
+tutorial-form.vue
+tutorial-list.vue
