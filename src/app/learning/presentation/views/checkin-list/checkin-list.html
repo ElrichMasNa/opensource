@@ -1,0 +1,61 @@
+@if (store.loading()) {
+<mat-spinner diameter="40"></mat-spinner>
+}
+@if (store.error()) {
+<mat-error>{{ store.error() }}</mat-error>
+}
+
+<table mat-table [dataSource]="store.checkins()" class="mat-elevation-z8">
+  <!-- ID Column -->
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> ID </th>
+    <td mat-cell *matCellDef="let checkin"> {{ checkin.id }} </td>
+  </ng-container>
+
+  <!--  seat Number Column -->
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef> seat Number </th>
+    <td mat-cell *matCellDef="let checkin"> {{ checkin.seatNumber }} </td>
+  </ng-container>
+
+  <!-- CheckinTime Column -->
+  <ng-container matColumnDef="phone">
+    <th mat-header-cell *matHeaderCellDef> Checkin Time </th>
+    <td mat-cell *matCellDef="let checkin"> {{ checkin.checkinTime }} </td>
+  </ng-container>
+
+  <!-- passenger Column -->
+  <ng-container matColumnDef="checkin">
+    <th mat-header-cell *matHeaderCellDef> Passenger </th>
+    <td mat-cell *matCellDef="let checkin">
+      {{ checkin.passenger?.firstName }}
+    </td>
+  </ng-container>
+
+  <!-- Flight Column -->
+  <ng-container matColumnDef="flight">
+    <th mat-header-cell *matHeaderCellDef> Flight </th>
+    <td mat-cell *matCellDef="let checkin">
+      {{ checkin.flight?.flightNumber }}
+    </td>
+  </ng-container>
+
+
+
+  <!-- Actions Column -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let checkin">
+      <button mat-button (click)="editCheckin(checkin.id)">Edit</button>
+      <button mat-button (click)="deleteCheckin(checkin.id)">Delete</button>
+    </td>
+  </ng-container>
+
+  <!-- Header and Rows -->
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<button mat-raised-button color="primary" (click)="router.navigate(['learning/checkins/new'])">
+  Add Checkin
+</button>

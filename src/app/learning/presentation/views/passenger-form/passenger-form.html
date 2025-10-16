@@ -1,0 +1,67 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-form-field>
+    <mat-label>FirstName</mat-label>
+    <input matInput formControlName="firstName" required>
+    @if (form.get('firstName')?.touched && form.get('firstName')!.hasError('required')) {
+    <mat-error>FirstName is required</mat-error>
+    }
+  </mat-form-field>
+
+
+  <mat-form-field>
+    <mat-label>LastName</mat-label>
+    <input matInput formControlName="lastName" required>
+    @if (form.get('lastName')?.touched && form.get('lastName')!.hasError('required')) {
+    <mat-error>LastName is required</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" required>
+    @if (form.get('email')?.touched && form.get('email')!.hasError('required')) {
+    <mat-error>Email is required</mat-error>
+    }
+  </mat-form-field>
+
+
+  <mat-form-field>
+    <mat-label>Phone</mat-label>
+    <input matInput formControlName="phone" required>
+    @if (form.get('phone')?.touched && form.get('phone')!.hasError('required')) {
+    <mat-error>Phone is required</mat-error>
+    }
+  </mat-form-field>
+
+
+  <mat-form-field>
+    <mat-label>Flight</mat-label>
+    <mat-select formControlName="flightId">
+      <mat-option [value]="null">None</mat-option>
+      @for (flight of flights(); track flight.id) {
+      <mat-option [value]="flight.id">{{ flight.flightNumber }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+
+  <mat-form-field>
+    <mat-label>BookingId</mat-label>
+    <input matInput formControlName="bookingId" required>
+    @if (form.get('bookingId')?.touched && form.get('bookingId')!.hasError('required')) {
+    <mat-error>Booking Id is required</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Status</mat-label>
+    <input matInput formControlName="status" required>
+    @if (form.get('status')?.touched && form.get('status')!.hasError('required')) {
+    <mat-error>Status is required</mat-error>
+    }
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+    {{ isEdit ? 'Update' : 'Add' }} Passenger
+  </button>
+</form>

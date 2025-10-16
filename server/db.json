@@ -1,0 +1,96 @@
+{
+  "flights": [
+    {
+      "id": 1,
+      "flightNumber": "SP100",
+      "origin": "Lima",
+      "destination": "Cusco",
+      "departureTime": "2025-10-16T09:00:00",
+      "arrivalTime": "2025-10-16T10:30:00"
+    },
+    {
+      "id": 2,
+      "flightNumber": "SP200",
+      "origin": "Lima",
+      "destination": "Arequipa",
+      "departureTime": "2025-10-16T12:00:00",
+      "arrivalTime": "2025-10-16T13:30:00"
+    },
+    {
+      "id": 3,
+      "flightNumber": "SP300",
+      "origin": "Cusco",
+      "destination": "Pucallpa",
+      "departureTime": "2025-10-16T15:00:00",
+      "arrivalTime": "2025-10-16T16:30:00"
+    }
+  ],
+  "passengers": [
+    {
+      "id": 1,
+      "firstName": "Carlos",
+      "lastName": "Ramirez",
+      "email": "carlos.ramirez@example.com",
+      "phone": "987654321",
+      "flightId": 1,
+      "bookingId": "BKG1001",
+      "status": "Pending"
+    },
+    {
+      "id": 2,
+      "firstName": "Ana",
+      "lastName": "Lopez",
+      "email": "ana.lopez@example.com",
+      "phone": "999888777",
+      "flightId": 1,
+      "bookingId": "BKG1002",
+      "status": "Confirmed"
+    },
+    {
+      "id": 3,
+      "firstName": "Luis",
+      "lastName": "Torres",
+      "email": "luis.torres@example.com",
+      "phone": "912345678",
+      "flightId": 2,
+      "bookingId": "BKG2001",
+      "status": "Pending"
+    },
+    {
+      "id": 4,
+      "firstName": "María",
+      "lastName": "Quispe",
+      "email": "maria.quispe@example.com",
+      "phone": "911223344",
+      "flightId": 2,
+      "bookingId": "BKG2002",
+      "status": "Cancelled"
+    },
+    {
+      "id": 5,
+      "firstName": "Jorge",
+      "lastName": "Fernandez",
+      "email": "jorge.fernandez@example.com",
+      "phone": "955667788",
+      "flightId": 3,
+      "bookingId": "BKG3001",
+      "status": "Confirmed"
+    }
+  ],
+  "checkins": [
+    {
+      "id": 1,
+      "flightId": 1,
+      "passengerId": 2,
+      "seatNumber": "12A",
+      "checkinTime": "2025-10-15T18:30:00"
+    },
+    {
+      "id": 2,
+      "flightId": 3,
+      "passengerId": 5,
+      "seatNumber": "8C",
+      "checkinTime": "2025-10-15T19:00:00"
+    }
+  ]
+}
